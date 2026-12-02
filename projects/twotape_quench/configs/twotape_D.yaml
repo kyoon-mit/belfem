@@ -1,0 +1,26 @@
+# Run settings for case twotape_D (as launched on 2026-12-02).
+case: twotape_D
+belfem_commit: f8280e44d5c07d6bcfcd3fffeb9cb69fea47cd73
+deck: legacy_twotape   # not in this repo; to be replaced by our own geo/conf
+geometry:
+  num_tapes: 2
+  tape_width_mm: 4
+  tape_distance_mm: 0.1
+  length_mm: 10
+  air_radius_mm: 50
+run:
+  simulation_time_s: 7
+  save_every_ms: 50
+  bath_K: 77.5
+  nprocs: 14
+current:
+  ramp_rate_A_per_s: 80
+defect:
+  tape: 1          # 1 = bottom (y < 0), 2 = top (y > 0)
+  x0_m: 0.5e-3
+  z0_m: 6.0e-3
+  radius_m: 1.25e-3
+  jc_left: 0.5       # Jc multiplier inside the spot
+  t0_s: 1.0          # switch-on offset; fully on 0.5 s later
+  switch_period_s: 0.5
+  edge_m: 0.3e-3
